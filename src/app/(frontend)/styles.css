@@ -1,0 +1,446 @@
+@import "tailwindcss";
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-family: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+    -webkit-tap-highlight-color: transparent;
+    text-size-adjust: 100%;
+    background: #f8fafc;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+
+  :where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid #3b82f6;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .page-wrap {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 20px 16px 32px;
+  }
+
+  .primary-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    border-radius: 12px;
+    background: #1e3a8a;
+    padding: 11px 16px;
+    color: white;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px rgb(30 58 138 / 0.16);
+    transition: 160ms ease;
+  }
+
+  .primary-button:hover {
+    background: #172f75;
+    transform: translateY(-1px);
+  }
+
+  .secondary-button {
+    display: inline-flex;
+    align-items: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 12px;
+    background: white;
+    padding: 10px 16px;
+    color: #475569;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .event-card {
+    border-width: 1px 1px 1px 4px;
+    border-color: #e2e8f0;
+    border-radius: 16px;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgb(15 23 42 / 0.04);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 10px;
+    font-weight: 700;
+  }
+
+  .group-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: white;
+    padding: 20px;
+    box-shadow: 0 2px 10px rgb(15 23 42 / 0.04);
+    transition: 180ms ease;
+  }
+
+  .group-card:hover {
+    border-color: #bfdbfe;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgb(30 58 138 / 0.08);
+  }
+
+  .role-gold,
+  .role-teal,
+  .role-gray {
+    display: inline-flex;
+    border-radius: 999px;
+    padding: 5px 9px;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+  }
+
+  .role-gold {
+    background: #fff7d6;
+    color: #9a6700;
+  }
+
+  .role-teal {
+    background: #ccfbf1;
+    color: #0f766e;
+  }
+
+  .role-gray {
+    background: #f1f5f9;
+    color: #64748b;
+  }
+
+  .field-label {
+    display: block;
+    color: #334155;
+    font-size: 12px;
+    font-weight: 700;
+  }
+
+  .input {
+    width: 100%;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    background: white;
+    padding: 11px 12px;
+    color: #334155;
+    font-size: 13px;
+    font-weight: 500;
+    outline: none;
+    transition: 150ms ease;
+  }
+
+  .input {
+    min-width: 0;
+    max-width: 100%;
+  }
+
+  /* Di layar sentuh, font < 16px membuat iOS memperbesar halaman saat kolom difokuskan. */
+  @media (max-width: 640px) {
+    .input {
+      font-size: 16px;
+    }
+  }
+
+  .input:focus {
+    border-color: #60a5fa;
+    box-shadow: 0 0 0 3px rgb(59 130 246 / 0.1);
+  }
+
+  .menu-item {
+    display: block;
+    width: 100%;
+    border-radius: 8px;
+    padding: 9px 10px;
+    text-align: left;
+    color: #475569;
+    font-size: 12px;
+    font-weight: 600;
+  }
+
+  .menu-item:hover {
+    background: #f1f5f9;
+    color: #1e3a8a;
+  }
+}
+
+@media (min-width: 640px) {
+  .page-wrap {
+    padding: 36px 36px 64px;
+  }
+}
+
+/* iOS Safari memperbesar halaman bila font input < 16px */
+@media (max-width: 639px) {
+  .input {
+    font-size: 16px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .page-wrap {
+    padding: 42px 48px 64px;
+  }
+}
+
+html,
+body {
+  overscroll-behavior-y: none;
+  overscroll-behavior-x: none;
+  touch-action: pan-x pan-y;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/* Preferensi tampilan: ukuran teks                                    */
+/* ------------------------------------------------------------------ */
+html {
+  --fs: 1;
+  font-size: calc(100% * var(--fs));
+}
+html[data-font='sm'] {
+  --fs: 0.9;
+}
+html[data-font='lg'] {
+  --fs: 1.125;
+}
+html[data-font='xl'] {
+  --fs: 1.25;
+}
+/* Teks berukuran px tetap ikut membesar / mengecil. */
+[class*='text-[9px]'] {
+  font-size: calc(9px * var(--fs));
+}
+[class*='text-[10px]'] {
+  font-size: calc(10px * var(--fs));
+}
+[class*='text-[11px]'] {
+  font-size: calc(11px * var(--fs));
+}
+
+/* ------------------------------------------------------------------ */
+/* Preferensi tampilan: tema gelap                                     */
+/* ------------------------------------------------------------------ */
+html[data-resolved='dark'] {
+  color-scheme: dark;
+  background: #0a1022;
+}
+html[data-resolved='dark'] body,
+html[data-resolved='dark'] .bg-\[\#F8FAFC\] {
+  background-color: #0a1022;
+}
+html[data-resolved='dark'] .bg-white,
+html[data-resolved='dark'] .group-card,
+html[data-resolved='dark'] .event-card,
+html[data-resolved='dark'] .secondary-button {
+  background-color: #121a30;
+}
+html[data-resolved='dark'] .bg-white\/80 {
+  background-color: rgb(18 26 48 / 0.8);
+}
+html[data-resolved='dark'] .bg-\[\#F8FAFC\]\/95 {
+  background-color: rgb(10 16 34 / 0.95);
+}
+html[data-resolved='dark'] .bg-slate-50,
+html[data-resolved='dark'] .bg-slate-50\/70,
+html[data-resolved='dark'] .bg-slate-50\/60 {
+  background-color: #0e1528;
+}
+html[data-resolved='dark'] .bg-slate-100,
+html[data-resolved='dark'] .bg-slate-100\/80 {
+  background-color: #1a2440;
+}
+html[data-resolved='dark'] .bg-slate-200 {
+  background-color: #263250;
+}
+html[data-resolved='dark'] .bg-slate-300 {
+  background-color: #34425f;
+}
+html[data-resolved='dark'] .bg-blue-50,
+html[data-resolved='dark'] .bg-blue-50\/60,
+html[data-resolved='dark'] .bg-blue-50\/50,
+html[data-resolved='dark'] .bg-blue-50\/40 {
+  background-color: rgb(59 130 246 / 0.15);
+}
+html[data-resolved='dark'] .bg-red-50 {
+  background-color: rgb(239 68 68 / 0.14);
+}
+html[data-resolved='dark'] .bg-amber-50,
+html[data-resolved='dark'] .bg-amber-50\/70,
+html[data-resolved='dark'] .bg-amber-50\/60,
+html[data-resolved='dark'] .bg-amber-100 {
+  background-color: rgb(245 158 11 / 0.14);
+}
+html[data-resolved='dark'] .bg-emerald-50,
+html[data-resolved='dark'] .bg-emerald-50\/80,
+html[data-resolved='dark'] .bg-emerald-100 {
+  background-color: rgb(16 185 129 / 0.15);
+}
+html[data-resolved='dark'] .bg-sky-50,
+html[data-resolved='dark'] .bg-sky-50\/90 {
+  background-color: rgb(14 165 233 / 0.15);
+}
+html[data-resolved='dark'] .bg-violet-50 {
+  background-color: rgb(139 92 246 / 0.15);
+}
+
+html[data-resolved='dark'] .text-slate-950,
+html[data-resolved='dark'] .text-slate-900 {
+  color: #f1f5f9;
+}
+html[data-resolved='dark'] .text-slate-800 {
+  color: #e2e8f0;
+}
+html[data-resolved='dark'] .text-slate-700,
+html[data-resolved='dark'] .text-slate-700\/80 {
+  color: #cbd5e1;
+}
+html[data-resolved='dark'] .text-slate-600 {
+  color: #b0bccf;
+}
+html[data-resolved='dark'] .text-slate-500 {
+  color: #94a3b8;
+}
+html[data-resolved='dark'] .text-slate-400 {
+  color: #8391ab;
+}
+html[data-resolved='dark'] .text-slate-300 {
+  color: #64748b;
+}
+html[data-resolved='dark'] .text-\[\#1E3A8A\],
+html[data-resolved='dark'] .text-\[\#132B6B\],
+html[data-resolved='dark'] .text-blue-600 {
+  color: #93b4ff;
+}
+html[data-resolved='dark'] .text-red-400,
+html[data-resolved='dark'] .text-red-500,
+html[data-resolved='dark'] .text-red-600,
+html[data-resolved='dark'] .text-red-700 {
+  color: #fca5a5;
+}
+html[data-resolved='dark'] .text-emerald-600,
+html[data-resolved='dark'] .text-emerald-700 {
+  color: #6ee7b7;
+}
+html[data-resolved='dark'] .text-amber-600,
+html[data-resolved='dark'] .text-amber-700,
+html[data-resolved='dark'] .text-amber-800,
+html[data-resolved='dark'] .text-amber-900 {
+  color: #fcd34d;
+}
+html[data-resolved='dark'] .text-violet-600 {
+  color: #c4b5fd;
+}
+
+html[data-resolved='dark'] .border-slate-100,
+html[data-resolved='dark'] .divide-slate-100 > :not(:last-child) {
+  border-color: #1c2640;
+}
+html[data-resolved='dark'] .border-slate-200,
+html[data-resolved='dark'] .border-slate-200\/80,
+html[data-resolved='dark'] .border-slate-300 {
+  border-color: #2a3656;
+}
+html[data-resolved='dark'] .border-blue-100,
+html[data-resolved='dark'] .border-blue-200,
+html[data-resolved='dark'] .border-sky-100,
+html[data-resolved='dark'] .border-sky-200 {
+  border-color: rgb(59 130 246 / 0.35);
+}
+html[data-resolved='dark'] .border-red-200,
+html[data-resolved='dark'] .border-red-300 {
+  border-color: rgb(239 68 68 / 0.4);
+}
+html[data-resolved='dark'] .border-amber-200,
+html[data-resolved='dark'] .border-amber-300,
+html[data-resolved='dark'] .border-amber-400 {
+  border-color: rgb(245 158 11 / 0.4);
+}
+html[data-resolved='dark'] .border-emerald-200,
+html[data-resolved='dark'] .border-emerald-300 {
+  border-color: rgb(16 185 129 / 0.4);
+}
+html[data-resolved='dark'] .ring-slate-200,
+html[data-resolved='dark'] .ring-slate-300\/60 {
+  --tw-ring-color: #2a3656;
+}
+
+html[data-resolved='dark'] .field-label {
+  color: #cbd5e1;
+}
+html[data-resolved='dark'] .input {
+  border-color: #2a3656;
+  background: #0e1528;
+  color: #e2e8f0;
+}
+html[data-resolved='dark'] .input::placeholder {
+  color: #64748b;
+}
+html[data-resolved='dark'] .input:focus {
+  border-color: #60a5fa;
+}
+html[data-resolved='dark'] .secondary-button {
+  border-color: #2a3656;
+  color: #cbd5e1;
+}
+html[data-resolved='dark'] .event-card,
+html[data-resolved='dark'] .group-card {
+  border-color: #2a3656;
+}
+html[data-resolved='dark'] .menu-item {
+  color: #cbd5e1;
+}
+html[data-resolved='dark'] .menu-item:hover {
+  background: #1a2440;
+  color: #93b4ff;
+}
+html[data-resolved='dark'] .role-gray {
+  background: #1a2440;
+  color: #94a3b8;
+}
+html[data-resolved='dark'] .primary-button {
+  background: #2347a8;
+}
+html[data-resolved='dark'] .primary-button:hover {
+  background: #2b55c4;
+}
+
+/* Tema gelap: lensa navigasi bawah & gradien kartu */
+html[data-resolved='dark'] .from-white\/85,
+html[data-resolved='dark'] .from-white\/75 { --tw-gradient-from: rgb(255 255 255 / 0.16); }
+html[data-resolved='dark'] .via-white\/35,
+html[data-resolved='dark'] .via-white\/30 { --tw-gradient-via: rgb(255 255 255 / 0.05); }
+html[data-resolved='dark'] .to-white\/65,
+html[data-resolved='dark'] .to-white\/55 { --tw-gradient-to: rgb(255 255 255 / 0.1); }
+html[data-resolved='dark'] .border-white\/90,
+html[data-resolved='dark'] .border-white { border-color: rgb(255 255 255 / 0.18); }
+html[data-resolved='dark'] .to-white { --tw-gradient-to: #0f172a; }
+html[data-resolved='dark'] .from-blue-50 { --tw-gradient-from: #172554; }
+
+/* Navbar HP: takik (cekungan) bulat di tengah atas untuk tombol asisten. Hanya bentuk; warna/transparansi tetap. */
+.nav-notch {
+  -webkit-mask-image: radial-gradient(circle 37px at 50% 0, transparent 36px, #000 36.5px);
+  mask-image: radial-gradient(circle 37px at 50% 0, transparent 36px, #000 36.5px);
+}
