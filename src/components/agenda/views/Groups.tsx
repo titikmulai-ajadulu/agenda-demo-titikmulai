@@ -126,7 +126,7 @@ export function Groups({
     <main className="page-wrap">
       <Header
         eyebrow="Workspace"
-        title={tr('Kalender AgendaIn')}
+        title={tr('Kalender Demo')}
         action={
           <div className="grid w-full grid-cols-2 gap-2.5 sm:flex sm:w-auto sm:items-center">
             <button onClick={onJoin} className="secondary-button w-full justify-center sm:w-auto">

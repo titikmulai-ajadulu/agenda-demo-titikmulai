@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { Logo } from './Logo'
 import { Fragment, useState, type ReactNode } from 'react'
 import type { ProfileItem, View } from './types'
 import { copyWithFeedback } from './clipboard'
@@ -63,10 +64,8 @@ export function Sidebar({
           onClick={() => setView('schedule')}
           className="flex items-center gap-3 px-3 text-left"
         >
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-white/12">
-            <CalendarIcon />
-          </div>
-          <p className="text-lg font-bold tracking-tight">{tr('AgendaIn')}</p>
+          <Logo />
+          <p className="text-lg font-bold tracking-tight">{tr('Demo')}</p>
         </button>
         <nav className="mt-12 space-y-2">
           {items.map((item) => (
@@ -103,7 +102,7 @@ export function Sidebar({
           <button
             type="button"
             onClick={onAssistant}
-            aria-label={tr('Buka Asisten AgendaIn')}
+            aria-label={tr('Buka Asisten Demo')}
             className="pointer-events-auto absolute left-1/2 top-0 z-10 grid h-14 w-14 -translate-x-1/2 -translate-y-[58%] place-items-center rounded-full border-[3px] border-white bg-[#1E3A8A] shadow-[0_8px_22px_rgba(19,43,107,0.4)] transition active:scale-95"
           >
             <AssistantAvatar className="h-full w-full bg-white" />

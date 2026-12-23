@@ -11,7 +11,7 @@ export default function NotFound() {
         Alamat yang Anda buka tidak ada atau sudah dipindahkan.
       </p>
       <Link href="/" className="primary-button mt-6 justify-center">
-        Kembali ke AgendaIn
+        Kembali ke Demo
       </Link>
     </main>
   )

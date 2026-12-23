@@ -7,7 +7,7 @@ export default function HomePage() {
   return (
     <AgendaApp
       isAuthenticated
-      telegramBotUsername="AgendaIn_Bot"
+      telegramBotUsername="Demo_Bot"
       initialProfile={data.profile}
       initialSchedules={data.schedules}
       initialInvitations={data.invitations}

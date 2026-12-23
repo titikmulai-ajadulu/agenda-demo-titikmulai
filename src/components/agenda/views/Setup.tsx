@@ -1,17 +1,18 @@
 import { useEffect, useRef, useState, useTransition } from 'react'
+import { Logo } from '../Logo'
 import {
   checkTelegramStatus,
 } from '@/components/agenda/clientActions'
 import type { ProfileItem, View } from '../types'
 import { copyWithFeedback } from '../clipboard'
-import { ArrowRightIcon, CalendarIcon, CheckIcon, TelegramIcon } from '../icons'
+import { ArrowRightIcon, CheckIcon, TelegramIcon } from '../icons'
 import { Avatar } from '../ui'
 import { tr } from '@/components/agenda/i18n'
 
 export function Setup({
   setView,
   profile,
-  botUsername = 'AgendaIn_Bot',
+  botUsername = 'Demo_Bot',
   onConnected,
 }: {
   setView: (view: View) => void
@@ -50,10 +51,8 @@ export function Setup({
     <div className="min-h-screen bg-[#F8FAFC] lg:grid lg:grid-cols-[360px_1fr]">
       <aside className="hidden bg-[#132B6B] p-10 text-white lg:flex lg:flex-col">
         <div className="flex items-center gap-3 font-semibold">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-white/10">
-            <CalendarIcon />
-          </div>
-          {tr('AgendaIn')}
+          <Logo />
+          {tr('Demo')}
         </div>
         <div className="my-auto">
           <p className="text-xs font-bold uppercase tracking-[0.18em] text-sky-300">

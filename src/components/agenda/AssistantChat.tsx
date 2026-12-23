@@ -448,7 +448,7 @@ export function AssistantChat({
         <button
           type="button"
           onClick={onOpen}
-          aria-label={tr('Buka Asisten AgendaIn')}
+          aria-label={tr('Buka Asisten Demo')}
           className="fixed bottom-6 right-6 z-40 hidden items-center gap-2 rounded-full bg-[#1E3A8A] py-2 pl-2 pr-4 text-sm font-bold text-white shadow-[0_10px_30px_rgba(19,43,107,0.35)] transition hover:scale-[1.03] hover:bg-[#162f73] lg:flex"
         >
           <Avatar className="h-9 w-9 bg-white" />
@@ -459,13 +459,13 @@ export function AssistantChat({
       {open && (
         <div
           role="dialog"
-          aria-label={tr('Asisten AgendaIn')}
+          aria-label={tr('Asisten Demo')}
           className="fixed inset-0 z-[55] flex flex-col bg-white lg:inset-auto lg:bottom-6 lg:right-6 lg:h-[600px] lg:max-h-[calc(100dvh-3rem)] lg:w-[400px] lg:overflow-hidden lg:rounded-2xl lg:border lg:border-slate-200 lg:shadow-2xl"
         >
           <div className="flex shrink-0 items-center gap-3 border-b border-slate-100 bg-[#132B6B] px-4 py-3 pt-[max(0.75rem,env(safe-area-inset-top))] text-white lg:pt-3">
             <Avatar className="h-10 w-10 bg-white" />
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-bold">{tr('Asisten AgendaIn')}</p>
+              <p className="text-sm font-bold">{tr('Asisten Demo')}</p>
               <p className="text-[11px] text-blue-100">{tr('Tanya jam kosong, jadwal, atau fitur')}</p>
             </div>
             <button
@@ -482,7 +482,7 @@ export function AssistantChat({
             <div className="flex gap-2">
               <Avatar className="h-8 w-8" />
               <div className="max-w-[85%] whitespace-pre-line rounded-2xl rounded-tl-sm bg-white px-3.5 py-2.5 text-sm text-slate-700 shadow-sm">
-                {tr('Halo')}{firstName ? ` ${firstName}` : ''}! {tr('Saya asisten AgendaIn. Pilih pertanyaan cepat di bawah atau ketik sendiri.')}
+                {tr('Halo')}{firstName ? ` ${firstName}` : ''}! {tr('Saya asisten Demo. Pilih pertanyaan cepat di bawah atau ketik sendiri.')}
               </div>
             </div>
             {messages.map((message) =>
@@ -589,7 +589,7 @@ export function AssistantChat({
               >
                 {micError
                   ? tr(micError)
-                  : tr('Mendengarkan… ucapkan jadwal atau pertanyaan Anda. Suara diproses oleh layanan pengenalan suara browser; yang terkirim ke AgendaIn hanya teks.')}
+                  : tr('Mendengarkan… ucapkan jadwal atau pertanyaan Anda. Suara diproses oleh layanan pengenalan suara browser; yang terkirim ke Demo hanya teks.')}
               </p>
             )}
             <form

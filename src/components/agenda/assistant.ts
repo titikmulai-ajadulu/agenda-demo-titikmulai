@@ -98,13 +98,13 @@ const HELP = [
   '• Kapan lengang/penuh — "kapan paling lengang minggu ini?"',
   '• Kegiatan berikutnya dan jadwal yang bentrok',
   '• Tambah jadwal — "tambah Rapat besok 10:00-11:00 di Ruang A"',
-  '• Cara memakai fitur AgendaIn — tanya "cara undang rekan", "cara hubungkan Telegram", dll.',
+  '• Cara memakai fitur Demo — tanya "cara undang rekan", "cara hubungkan Telegram", dll.',
 ].join('\n')
 
 const GUIDES: Array<{ re: RegExp; text: string }> = [
   { re: /(tambah|buat|bikin|input).*(jadwal|agenda|kegiatan)|cara.*jadwal/, text: 'Menambah jadwal: buka menu Jadwal, tekan "+ Tambah Jadwal" (atau klik jam kosong di Gantt), isi judul, tanggal, jam, dan lokasi, lalu Simpan. Untuk kegiatan lewat tengah malam atau beberapa hari, aktifkan "Jadwal lebih dari 1 hari".' },
   { re: /undang|invite|gabung|bergabung/, text: 'Mengundang rekan: buka Grup & Anggota → pilih grup → "Undang Rekan", lalu masukkan PIN 6 digit rekan atau bagikan tautan undangan. Rekan juga bisa bergabung lewat "Gabung Grup / Agenda" memakai kode atau tautan.' },
-  { re: /telegram|bot|pin/, text: 'Menghubungkan Telegram: buka Profil → PIN Pengguna → Salin, lalu kirim "/start PIN" ke bot AgendaIn. PIN ada di Profil (Pengaturan Profil).' },
+  { re: /telegram|bot|pin/, text: 'Menghubungkan Telegram: buka Profil → PIN Pengguna → Salin, lalu kirim "/start PIN" ke bot Demo. PIN ada di Profil (Pengaturan Profil).' },
   { re: /notifikasi|pengingat|push|reminder/, text: 'Notifikasi di perangkat: buka Profil → tab Preferensi → "Perangkat & Notifikasi", lalu aktifkan. Pengingat jadwal juga dikirim lewat bot Telegram.' },
   { re: /rekap|laporan|pdf|excel|xlsx|unduh|ekspor|export/, text: 'Rekap: buka menu Rekap, pilih bulan/kalender, lalu unduh sebagai PDF atau Excel (Gantt + tabel).' },
   { re: /tema|gelap|terang|bahasa|font|teks|ukuran/, text: 'Tampilan: buka Profil → tab Preferensi untuk mengganti Bahasa, Ukuran Teks, dan Tema (terang/gelap/otomatis).' },
@@ -115,7 +115,7 @@ const GUIDES: Array<{ re: RegExp; text: string }> = [
 ]
 
 export const NOT_UNDERSTOOD =
-  'Maaf, saya belum paham pertanyaan itu. Coba tanya soal jam kosong, jadwal, kegiatan berikutnya, jadwal bentrok, atau cara memakai fitur AgendaIn. Pilih juga salah satu pertanyaan cepat.'
+  'Maaf, saya belum paham pertanyaan itu. Coba tanya soal jam kosong, jadwal, kegiatan berikutnya, jadwal bentrok, atau cara memakai fitur Demo. Pilih juga salah satu pertanyaan cepat.'
 
 export const HELP_TEXT = HELP
 
@@ -231,6 +231,6 @@ export const QUICK_REPLIES = [
   'Kapan paling lengang minggu ini?',
   'Kegiatan berikutnya',
   'Ada yang bentrok?',
-  'Apa saja fitur AgendaIn?',
+  'Apa saja fitur aplikasi ini?',
   'Tambah jadwal',
 ]

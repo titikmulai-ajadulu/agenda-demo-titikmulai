@@ -79,7 +79,7 @@ export function seedState(): DemoState {
 
   const notifications: NotificationItem[] = [
     { id: 'ntf-1', type: 'schedule', title: 'Jadwal Baru · Tim Marketing', body: 'Dinner Gathering Tim — kafe Senja, 19:00 WIB.', read: false, entityId: 'sch-9', createdAt: iso(25) },
-    { id: 'ntf-2', type: 'system', title: 'Selamat datang di AgendaIn (Demo)', body: 'Ini mode demo: semua data hanya contoh dan hilang saat halaman di-reload.', read: false, createdAt: iso(5) },
+    { id: 'ntf-2', type: 'system', title: 'Selamat datang di Demo', body: 'Ini mode demo: semua data hanya contoh dan hilang saat halaman di-reload.', read: false, createdAt: iso(5) },
   ]
 
   const logs: ActivityLogItem[] = [

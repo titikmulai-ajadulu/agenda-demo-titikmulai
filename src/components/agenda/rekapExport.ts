@@ -177,7 +177,7 @@ export async function buildPdf(data: RekapData): Promise<ArrayBuffer> {
   doc.setFont('helvetica', 'bold')
   doc.setFontSize(18)
   doc.setTextColor(...navy)
-  doc.text('Rekap Jadwal AgendaIn', M, 16)
+  doc.text('Rekap Jadwal Demo', M, 16)
   doc.setFontSize(11)
   doc.setTextColor(30, 41, 59)
   doc.text(`${monthTitle(data.month)}  ·  ${data.calendar}`, M, 23)
@@ -439,7 +439,7 @@ export async function buildPdf(data: RekapData): Promise<ArrayBuffer> {
     doc.setTextColor(...slate)
     doc.setDrawColor(226, 232, 240)
     doc.line(M, H - 10, W - M, H - 10)
-    doc.text('AgendaIn · Rekap Jadwal', M, H - 6)
+    doc.text('Demo · Rekap Jadwal', M, H - 6)
     doc.text(`Halaman ${page} / ${pages}`, W - M, H - 6, { align: 'right' })
   }
   return doc.output('arraybuffer')
@@ -452,7 +452,7 @@ export async function buildPdf(data: RekapData): Promise<ArrayBuffer> {
 export async function buildXlsx(data: RekapData): Promise<ArrayBuffer> {
   const ExcelJS = (await import('exceljs')).default
   const workbook = new ExcelJS.Workbook()
-  workbook.creator = 'AgendaIn'
+  workbook.creator = 'Demo'
   workbook.created = new Date()
   const range = monthRange(data.month)
   const days = segmentsByDay(data.items, range.from, range.to)
@@ -465,7 +465,7 @@ export async function buildXlsx(data: RekapData): Promise<ArrayBuffer> {
   const info = workbook.addWorksheet('Ringkasan', { views: [{ showGridLines: false }] })
   info.columns = [{ width: 24 }, { width: 40 }]
   info.mergeCells('A1:B1')
-  info.getCell('A1').value = 'Rekap Jadwal AgendaIn'
+  info.getCell('A1').value = 'Rekap Jadwal Demo'
   info.getCell('A1').font = { size: 18, bold: true, color: { argb: 'FF1E3A8A' } }
   info.getRow(1).height = 28
   const meta: Array<[string, string | number]> = [

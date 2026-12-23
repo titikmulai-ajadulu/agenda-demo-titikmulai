@@ -19,7 +19,7 @@ const inter = Inter({
   display: 'swap',
 })
 
-const title = 'AgendaIn Demo'
+const title = 'Demo'
 const description = 'Demo aplikasi penjadwalan tim. Data contoh, tidak disimpan.'
 
 export const metadata: Metadata = {
